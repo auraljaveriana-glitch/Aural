@@ -26,12 +26,16 @@ export default function Vitrina({ plataforma, comoTitulo = "h1" }: { plataforma:
   }, [pausa, p.caracteristicas.length]);
 
   const i = plataformas.findIndex((x) => x.slug === p.slug);
-  const anterior = i > 0 ? plataformas[i - 1] : null;
-  const siguiente = i < plataformas.length - 1 ? plataformas[i + 1] : null;
+  // las flechas dan la vuelta: antes de la primera va la última y después de la última, la primera
+  const anterior = plataformas.length > 1 ? plataformas[(i + plataformas.length - 1) % plataformas.length] : null;
+  const siguiente = plataformas.length > 1 ? plataformas[(i + 1) % plataformas.length] : null;
   const Titulo = comoTitulo;
 
   return (
-    <section className={styles.vitrina} aria-labelledby={`plataforma-${p.slug}`}>
+    <section
+      className={`${styles.vitrina} ${comoTitulo === "h1" ? styles.propia : ""}`}
+      aria-labelledby={`plataforma-${p.slug}`}
+    >
       <span className={styles.ondas} aria-hidden="true" />
 
       <Titulo id={`plataforma-${p.slug}`} className={styles.titulo}>
@@ -63,6 +67,36 @@ export default function Vitrina({ plataforma, comoTitulo = "h1" }: { plataforma:
           <span className={styles.marcador} style={{ "--k": activa } as React.CSSProperties} />
         </span>
       </ul>
+
+      {/* celular (diseño "MOVIL"): raya con la píldora < > que pasa de una característica a otra */}
+      <div className={styles.control}>
+        <span className={styles.pildora} style={{ "--k": activa } as React.CSSProperties}>
+          <button
+            type="button"
+            aria-label="Característica anterior"
+            onClick={() => {
+              setPausa(true);
+              setActiva((a) => (a + p.caracteristicas.length - 1) % p.caracteristicas.length);
+            }}
+          >
+            <svg viewBox="0 0 10 16" aria-hidden="true">
+              <path d="M7 3 2 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Característica siguiente"
+            onClick={() => {
+              setPausa(true);
+              setActiva((a) => (a + 1) % p.caracteristicas.length);
+            }}
+          >
+            <svg viewBox="0 0 10 16" aria-hidden="true">
+              <path d="M3 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </span>
+      </div>
 
       {/* RIC / BTE */}
       {p.estilos.length > 1 && (

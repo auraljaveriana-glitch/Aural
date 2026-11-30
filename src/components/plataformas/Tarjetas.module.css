@@ -134,35 +134,37 @@
   height: auto;
 }
 
+/* ===== Celular (diseño "MOVIL" PLATAFORMAS, 30-nov-2026): "NUESTRAS" 7 px centrado (y80),
+   "Plataformas" 20 px en negrita (y93); tarjetas 308 × 97 en x27 desde y139.5, cada 110.5 px;
+   dentro: "PLATAFORMA" 7.5 px (+23), nombre de 24 px en negrita (+37), botón 65 × 15 (+72);
+   el audífono asoma a la derecha; logo Widex de 55 px en y595 ===== */
 @media (max-width: 1023px) {
   .seccion {
     height: auto;
-    padding: 40px 20px 48px;
+    padding: calc(74 * var(--m)) 0 calc(36 * var(--m));
   }
 
   .ondas {
     display: none;
   }
 
-  .antetitulo,
+  .antetitulo {
+    position: static;
+    font-size: calc(7.4 * var(--m));
+  }
+
   .titulo {
     position: static;
-  }
-
-  .antetitulo {
-    font-size: 13px;
-  }
-
-  .titulo {
-    margin-top: 8px;
-    font-size: 36px;
+    margin-top: calc(5 * var(--m));
+    font-size: calc(20.5 * var(--m));
   }
 
   .tarjetas {
-    margin-top: 28px;
+    position: static;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    gap: calc(13.5 * var(--m));
+    width: calc(308 * var(--m));
+    margin: calc(27 * var(--m)) auto 0;
   }
 
   .tarjeta {
@@ -170,43 +172,57 @@
     left: auto;
     top: auto;
     width: 100%;
-    height: auto;
-    aspect-ratio: 385 / 309;
-    border-radius: 10px;
+    height: calc(97 * var(--m));
+    aspect-ratio: auto;
+    border-radius: calc(4 * var(--m));
+    background-size: calc(200 * var(--m)) auto;
+    background-position: right 0 top 18%;
+    background-repeat: no-repeat;
+    background-color: #ebebeb;
   }
 
   .etiqueta {
-    left: 7%;
-    top: 12%;
-    font-size: 12px;
+    left: calc(15 * var(--m));
+    top: calc(21 * var(--m));
+    font-size: calc(7.5 * var(--m));
   }
 
   .nombre {
-    left: 7%;
-    top: 19%;
-    font-size: 30px;
+    left: calc(15 * var(--m));
+    top: calc(32 * var(--m));
+    font-size: calc(24 * var(--m));
     line-height: 1;
   }
 
+  .nombre {
+    flex-direction: row;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  .nombre span {
+    display: inline;
+  }
+
   .boton {
-    left: 6%;
-    top: auto;
-    bottom: 10%;
-    height: 40px;
-    gap: 14px;
-    padding: 0 18px;
-    font-size: 15px;
+    left: calc(12 * var(--m));
+    top: calc(72 * var(--m));
+    bottom: auto;
+    height: calc(15 * var(--m));
+    gap: calc(8 * var(--m));
+    padding: 0 calc(10 * var(--m));
+    font-size: calc(7.6 * var(--m));
   }
 
   .boton svg {
-    width: 7px;
-    height: 12px;
+    width: calc(4 * var(--m));
+    height: calc(6 * var(--m));
   }
 
   .widex {
     position: static;
     display: block;
-    width: 110px;
-    margin: 32px auto 0;
+    width: calc(55 * var(--m));
+    margin: calc(26 * var(--m)) auto 0;
   }
 }
