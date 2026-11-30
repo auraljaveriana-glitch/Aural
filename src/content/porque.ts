@@ -21,10 +21,10 @@ export const razones = [
     texto: "Llevamos más de 60 años mejorando la audición y la calidad de vida de las personas.",
   },
   {
-    titulo: "Satisfacción del 92 %",
+    titulo: "Satisfacción del 95 %",
     foto: "/img/porque/satisfaccion.webp",
     alt: "Un paciente de Aural sonríe tranquilo",
     texto:
-      "El 92% de las personas que se han adaptado unos audífonos en nuestros centros está satisfecha con nosotros y nos recomienda.",
+      "El 95% de las personas que se han adaptado unos audífonos en nuestros centros está satisfecha con nosotros y nos recomienda.",
   },
 ];
