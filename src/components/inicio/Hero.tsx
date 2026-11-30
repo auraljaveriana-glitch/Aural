@@ -9,7 +9,7 @@ import styles from "./Hero.module.css";
 
 const cifras = [
   { valor: <NumeroCalendario meta="pacientes" sufijo="+" />, etiqueta: "Pacientes satisfechos" }, // sube cada día hábil
-  { valor: <NumeroCalendario meta={92} sufijo="%" />, etiqueta: "Nos recomiendan" },
+  { valor: <NumeroCalendario meta={95} sufijo="%" />, etiqueta: "Nos recomiendan" },
 ];
 
 function Chevron() {
