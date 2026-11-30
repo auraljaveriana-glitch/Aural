@@ -103,7 +103,11 @@ export const plataformas: Plataforma[] = [
     titulo: { suave: "Widex", fuerte: "Magnify" },
     // sin diseño propio todavía: misma plantilla con textos temporales
     ...textosAllure,
-    estilos: [{ nombre: "RIC", imagen: img("tarjeta-magnify") }],
+    // fotos de Jean (carpeta Tecnologia, 30-nov-2026)
+    estilos: [
+      { nombre: "RIC", imagen: img("magnify-ric") },
+      { nombre: "BTE", imagen: img("magnify-bte") },
+    ],
     galeria: [],
     tarjeta: { imagen: img("tarjeta-magnify"), lineas: ["Magnify"], y: { etiqueta: 513, titulo: 545, boton: 702 }, x: { texto: 1437, boton: 1420 } },
     temporal: true,
