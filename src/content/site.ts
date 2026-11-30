@@ -29,7 +29,7 @@ export const site = {
 
   redes: {
     // Usuario confirmado por Jean: auralcolombiaoficial en las tres redes
-    facebook: "https://www.facebook.com/auralcolombiaoficial",
+    facebook: "https://www.facebook.com/profile.php?id=61587024025761",
     instagram: "https://www.instagram.com/auralcolombiaoficial",
     youtube: "https://www.youtube.com/@auralcolombiaoficial",
   },
