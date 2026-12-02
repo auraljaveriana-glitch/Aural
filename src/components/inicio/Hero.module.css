@@ -478,3 +478,29 @@
     translate: var(--off) 0;
   }
 }
+
+/* Celular (Jean, 2-dic-2026): el inicio ocupa exactamente la pantalla. Arriba el título; abajo,
+   pegados al borde inferior, las tarjetas, las cifras y los botones (con espacio para la barra
+   flotante de Safari). Así no asoma la sección siguiente. */
+@media (max-width: 1023px) {
+  .hero {
+    --abajo: max(28px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+    height: calc(100svh + 66 * var(--mg));
+    min-height: calc(640 * var(--m));
+  }
+
+  .tarjetas {
+    top: auto;
+    bottom: calc(var(--abajo) + 146 * var(--m) - 23 * var(--m));
+  }
+
+  .cifras {
+    top: auto;
+    bottom: calc(var(--abajo) + 86 * var(--m) - 23 * var(--m));
+  }
+
+  .botones {
+    top: auto;
+    bottom: var(--abajo);
+  }
+}
