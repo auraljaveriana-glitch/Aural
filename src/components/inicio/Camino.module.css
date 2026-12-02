@@ -328,3 +328,9 @@
     width: calc(24 * var(--m));
   }
 }
+
+@media (max-width: 1023px) {
+  .seccion {
+    --m: min(var(--mg), calc(100svh / 625));
+  }
+}

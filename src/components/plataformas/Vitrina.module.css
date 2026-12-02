@@ -515,3 +515,19 @@
     right: auto;
   }
 }
+
+@media (max-width: 1023px) {
+  .vitrina {
+    --m: min(var(--mg), calc(100svh / (640 + var(--dy))));
+    --off: calc((100vw - 360 * var(--m)) / 2);
+  }
+
+  .descripcion,
+  .escenario,
+  .galeria,
+  .control,
+  .lista,
+  .flecha {
+    translate: var(--off) 0;
+  }
+}

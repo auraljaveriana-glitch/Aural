@@ -33,7 +33,8 @@
    (tablets), para que el celular se vea igual al diseño en cualquier teléfono. */
 @media (max-width: 1023px) {
   :root {
-    --m: min(calc(100vw / 360), 1.6px);
+    --mg: min(calc(100vw / 360), 1.6px);
+    --m: var(--mg);
   }
 }
 
@@ -85,4 +86,13 @@ a {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+/* Celular (Jean, 2-dic-2026): cada sección debe verse completa en la pantalla. Las secciones altas
+   bajan su escala --m para caber en el alto visible (100svh) y su contenido se centra con --off. */
+@media (max-width: 1023px) {
+  .cabe {
+    --m: min(var(--mg), calc(100svh / var(--alto-m)));
+    --off: calc((100vw - 360 * var(--m)) / 2);
+  }
 }

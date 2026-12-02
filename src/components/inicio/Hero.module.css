@@ -462,3 +462,19 @@
     margin-right: calc(10 * var(--m));
   }
 }
+
+/* que el inicio quepa completo en la pantalla del celular */
+@media (max-width: 1023px) {
+  .hero {
+    --m: min(var(--mg), calc((100svh + 66 * var(--mg)) / 640));
+    --off: calc((100vw - 360 * var(--m)) / 2);
+    margin-top: calc(-66 * var(--mg));
+  }
+
+  .titulo,
+  .cifras,
+  .botones,
+  .tarjetas {
+    translate: var(--off) 0;
+  }
+}

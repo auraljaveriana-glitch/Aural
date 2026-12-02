@@ -442,3 +442,17 @@
     display: none;
   }
 }
+
+@media (max-width: 1023px) {
+  .seccion {
+    --m: min(var(--mg), calc(100svh / 760));
+    --off: calc((100vw - 360 * var(--m)) / 2);
+  }
+
+  .lienzo,
+  .guia,
+  .tarjetaMovil,
+  .lista li {
+    translate: var(--off) 0;
+  }
+}

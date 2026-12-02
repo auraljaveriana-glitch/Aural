@@ -244,3 +244,14 @@
     border-radius: calc(5 * var(--m));
   }
 }
+
+@media (max-width: 1023px) {
+  .seccion {
+    --m: min(var(--mg), calc(100svh / 625));
+    --off: calc((100vw - 360 * var(--m)) / 2);
+  }
+
+  .cuerpo {
+    padding-inline: var(--off);
+  }
+}
