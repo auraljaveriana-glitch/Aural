@@ -17,7 +17,7 @@ import styles from "./Nosotros.module.css";
 const hitos = [
   // ya / ca: separación extra (px de diseño) del año y del texto, que en el diseño varía en cada hito
   {
-    anio: "1983",
+    anio: "1966",
     texto: "Nace Aural en España",
     x: 185,
     y: 1630,
