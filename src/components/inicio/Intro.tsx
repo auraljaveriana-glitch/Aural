@@ -1,21 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Arco, Letras, Punto } from "./LogoPiezas";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Intro.module.css";
 
-/* Pantalla de entrada del inicio (Jean, 17-nov-2026: reemplaza la animación anterior por su video nuevo).
-   Se reproduce con el logo vectorial oficial, así se ve nítida en cualquier pantalla:
-   1) el punto aparece y crece (0,25–1,4 s) · 2) el arco se dibuja alrededor (1,4–1,87 s) y el punto
-   da un pequeño salto · 3) el símbolo se corre a la izquierda (2,53–3 s) · 4) aparece "Aural" (3,07 s)
-   · 5) a los 5,4 s se desvanece y aparece el inicio.
-   - Una vez por sesión del navegador; un clic o una tecla la salta; con "reducir movimiento" no se muestra. */
+/* Pantalla de entrada del inicio (Jean, 9-dic-2026): su video del logo, con sonido.
+   Los navegadores no dejan sonar un video solo al entrar a una página (hasta que la persona toca algo):
+   se intenta con sonido y, si el navegador lo bloquea, se reproduce sin sonido con un botón para activarlo.
+   - Termina cuando acaba el video (7 s); un clic fuera del botón o una tecla lo salta.
+   - Una vez por sesión del navegador; con "reducir movimiento" no se muestra. */
 
 const CLAVE = "aural-intro-vista";
-const DURACION = 5400;
+const DURACION = 9000; // por si el video no termina de cargar
 
 export default function Intro() {
   const [estado, setEstado] = useState<"visible" | "saliendo" | "fuera">("visible");
+  const [silenciado, setSilenciado] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // intenta reproducir con sonido; si el navegador no deja, sin sonido
+  useEffect(() => {
+    const v = video.current;
+    if (!v || estado !== "visible") return;
+    v.muted = false;
+    v.play().catch(() => {
+      v.muted = true;
+      setSilenciado(true);
+      v.play().catch(() => setEstado("saliendo"));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const activarSonido = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const v = video.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+    setSilenciado(false);
+  };
 
   useEffect(() => {
     let vista = false;
@@ -60,38 +83,29 @@ export default function Intro() {
       data-intro=""
       className={`${styles.intro} ${estado === "saliendo" ? styles.saliendo : ""}`}
       onClick={() => setEstado("saliendo")}
-      aria-hidden="true"
     >
       {/* sin JavaScript no se muestra */}
       <noscript>
         <style>{`.${styles.intro} { display: none !important; }`}</style>
       </noscript>
-      <svg className={styles.logo} viewBox="-4 -2 168 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          {/* trazo que "dibuja" el arco de izquierda a derecha pasando por abajo */}
-          <mask id="intro-trazo" maskUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="60">
-            <path
-              className={styles.trazo}
-              d="M5.9 8.9A15 15 0 1 0 34.1 8.9"
-              pathLength={1}
-              stroke="white"
-              strokeWidth="26"
-              fill="none"
-            />
-          </mask>
-        </defs>
-        <g className={styles.simbolo}>
-          <g mask="url(#intro-trazo)">
-            <Arco />
-          </g>
-          <g className={styles.punto}>
-            <Punto />
-          </g>
-        </g>
-        <g className={styles.letras}>
-          <Letras />
-        </g>
-      </svg>
+      <video
+        ref={video}
+        className={styles.video}
+        src="/video/intro-aural.mp4"
+        poster="/video/intro-aural.jpg"
+        playsInline
+        preload="auto"
+        onEnded={() => setEstado("saliendo")}
+      />
+      {silenciado && (
+        <button type="button" className={styles.sonido} onClick={activarSonido} aria-label="Activar sonido">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          Activar sonido
+        </button>
+      )}
     </div>
   );
 }

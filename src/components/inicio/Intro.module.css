@@ -112,3 +112,39 @@
     transform: none;
   }
 }
+
+/* video del logo (9-dic-2026): fondo blanco igual al de la pantalla */
+.video {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  max-height: 100vh;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sonido {
+  position: absolute;
+  left: 50%;
+  bottom: max(32px, 8vh);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid rgba(4, 30, 66, 0.25);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.sonido svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sonido:hover {
+  background: #f2f4f7;
+}
