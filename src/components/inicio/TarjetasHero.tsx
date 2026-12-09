@@ -8,7 +8,8 @@ import styles from "./Hero.module.css";
    tarjeta, esa se agranda y el carrusel se detiene. */
 const tarjetas = [
   { src: "/img/hero2/allure.webp", alt: "La diferencia es clara con Widex Allure: conectividad, experiencia personalizada, adaptación inteligente y sonido natural." },
-  { src: "/img/hero2/black-week.webp", alt: "Black Week: 2x1 en audífonos Magnify de pila." },
+  { src: "/img/hero2/navidad.webp", alt: "Feliz Navidad. Que nunca falten motivos para sonreír y escuchar." },
+  { src: "/img/hero2/promo-diciembre.webp", alt: "En diciembre tenemos promociones especiales en nuestras plataformas Allure, Magnify y SmartRIC." },
   { src: "/img/hero2/recorrido.webp", alt: "El recorrido del sonido: ondas sonoras, canal auditivo, tímpano, huesecillos del oído medio, cóclea y nervio auditivo." },
   { src: "/img/hero2/sabias-que.webp", alt: "¿Sabías que…? La pérdida auditiva puede desarrollarse gradualmente y pasar desapercibida durante años." },
 ];
