@@ -178,7 +178,7 @@
 }
 
 .ventanaTexto {
-  padding: 84px 40px 54px 64px;
+  padding: 68px 40px 54px 64px;
 }
 
 .ventanaTexto h2 {
@@ -208,11 +208,23 @@
   color: #0b2550;
 }
 
+.ventanaTexto p.ventanaNota {
+  max-width: 330px;
+  margin-top: 20px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #555;
+}
+
+.ventanaTexto p.ventanaNota b {
+  color: #2a2f3a;
+}
+
 .ventanaBoton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 52px;
+  margin-top: 34px;
   height: 54px;
   padding: 0 40px;
   border-radius: 999px;
@@ -280,8 +292,13 @@
     font-size: 14px;
   }
 
+  .ventanaTexto p.ventanaNota {
+    margin-top: 12px;
+    font-size: 10.5px;
+  }
+
   .ventanaBoton {
-    margin-top: 22px;
+    margin-top: 20px;
     height: 48px;
     font-size: 16px;
   }

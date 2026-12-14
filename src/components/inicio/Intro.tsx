@@ -140,6 +140,10 @@ export default function Intro() {
                 Estamos preparando todo para recibirte en el nuevo año.{" "}
                 <b>Reserva desde ahora tu cita y comienza el 2027 cuidando tu audición.</b>
               </p>
+              <p className={styles.ventanaNota}>
+                *Información dirigida a <b>pacientes particulares</b>. Para pacientes de compensar, consulta los canales de
+                atención correspondientes.
+              </p>
               <a href={site.agendarUrl} target="_blank" rel="noopener noreferrer" className={styles.ventanaBoton} onClick={cerrar}>
                 Agenda tu cita aquí
               </a>
