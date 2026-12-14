@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/content/site";
 import styles from "./Intro.module.css";
 
 /* Pantalla de entrada del inicio (Jean, 9-dic-2026): su video del logo, con sonido.
@@ -18,6 +19,7 @@ export default function Intro() {
   const [bienvenida, setBienvenida] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
 
+  // cerrar la ventana (X, fuera de ella o "Agenda tu cita aquí", que abre la agenda en otra pestaña)
   const entrar = (e: React.MouseEvent) => {
     e.stopPropagation();
     const v = video.current;
@@ -97,19 +99,26 @@ export default function Intro() {
       />
       {bienvenida && (
         <div className={styles.fondoVentana} onClick={entrar}>
-          <div className={styles.ventana} role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo" onClick={(e) => e.stopPropagation()}>
+          {/* ventana de Jean (14-dic-2026): evaluación auditiva para enero → agenda */}
+          <div className={styles.ventana} role="dialog" aria-modal="true" aria-labelledby="ventana-titulo" onClick={(e) => e.stopPropagation()}>
+            <div className={styles.ventanaTexto}>
+              <h2 id="ventana-titulo">
+                Agenda tu evaluación auditiva para <b>enero</b>
+              </h2>
+              <p>
+                Estamos preparando todo para recibirte en el nuevo año.{" "}
+                <b>Reserva desde ahora tu cita y comienza el 2027 cuidando tu audición.</b>
+              </p>
+              <a href={site.agendarUrl} target="_blank" rel="noopener noreferrer" className={styles.ventanaBoton} onClick={entrar}>
+                Agenda tu cita aquí
+              </a>
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/logo-aural-sin-subtitulo.svg" alt="Aural" className={styles.ventanaLogo} />
-            <p id="bienvenida-titulo" className={styles.ventanaTitulo}>
-              Bienvenido a <b>Aural</b>
-            </p>
-            <p className={styles.ventanaTexto}>Vuelve a escuchar lo que más te importa.</p>
-            <button type="button" className={styles.entrar} onClick={entrar}>
+            <img src="/img/popup-enero.webp" alt="Una audióloga de Aural ajusta el audífono de un paciente" className={styles.ventanaFoto} />
+            <button type="button" className={styles.cerrar} onClick={entrar} aria-label="Cerrar">
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
-                <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
               </svg>
-              Entrar
             </button>
           </div>
         </div>
