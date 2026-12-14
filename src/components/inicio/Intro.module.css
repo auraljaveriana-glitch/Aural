@@ -148,3 +148,91 @@
 .sonido:hover {
   background: #f2f4f7;
 }
+
+/* ventana de bienvenida (14-dic-2026) */
+.fondoVentana {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 30, 66, 0.45);
+  backdrop-filter: blur(6px);
+  animation: aparecer 0.35s ease both;
+}
+
+.ventana {
+  width: min(420px, 100%);
+  padding: 40px 32px 34px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(4, 30, 66, 0.3);
+  text-align: center;
+  color: var(--navy);
+  cursor: default;
+  animation: subir 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ventanaLogo {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.ventanaTitulo {
+  margin: 22px 0 0;
+  font-family: var(--font-titulos);
+  font-size: 24px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ventanaTitulo b {
+  font-weight: 700;
+}
+
+.ventanaTexto {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 14px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: var(--navy);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.entrar:hover {
+  transform: scale(1.04);
+}
+
+.entrar svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}

@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./Intro.module.css";
 
 /* Pantalla de entrada del inicio (Jean, 9-dic-2026): su video del logo, con sonido.
-   Los navegadores no dejan sonar un video solo al entrar a una página (hasta que la persona toca algo):
-   se intenta con sonido y, si el navegador lo bloquea, se reproduce sin sonido con un botón para activarlo.
-   - Termina cuando acaba el video (7 s); un clic fuera del botón o una tecla lo salta.
+   Primero una ventana de bienvenida con "Entrar" (14-dic): ese toque permite que el video suene.
+   - Termina cuando acaba el video (7 s); un clic o una tecla lo salta.
    - Una vez por sesión del navegador; con "reducir movimiento" no se muestra. */
 
 const CLAVE = "aural-intro-vista";
@@ -14,30 +13,22 @@ const DURACION = 9000; // por si el video no termina de cargar
 
 export default function Intro() {
   const [estado, setEstado] = useState<"visible" | "saliendo" | "fuera">("visible");
-  const [silenciado, setSilenciado] = useState(false);
+  // ventana de bienvenida (Jean, 14-dic-2026): el video arranca con sonido al tocar "Entrar",
+  // porque los navegadores solo dejan sonar un video después de que la persona toca algo
+  const [bienvenida, setBienvenida] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
 
-  // intenta reproducir con sonido; si el navegador no deja, sin sonido
-  useEffect(() => {
-    const v = video.current;
-    if (!v || estado !== "visible") return;
-    v.muted = false;
-    v.play().catch(() => {
-      v.muted = true;
-      setSilenciado(true);
-      v.play().catch(() => setEstado("saliendo"));
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const activarSonido = (e: React.MouseEvent) => {
+  const entrar = (e: React.MouseEvent) => {
     e.stopPropagation();
     const v = video.current;
+    setBienvenida(false);
     if (!v) return;
     v.muted = false;
     v.currentTime = 0;
-    v.play().catch(() => {});
-    setSilenciado(false);
+    v.play().catch(() => {
+      v.muted = true;
+      v.play().catch(() => setEstado("saliendo"));
+    });
   };
 
   useEffect(() => {
@@ -54,15 +45,22 @@ export default function Intro() {
     } catch {}
 
     document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
+
+  // ya dentro: una tecla salta el video y, si no termina de cargar, se cierra solo
+  useEffect(() => {
+    if (bienvenida || estado !== "visible") return;
     const salir = () => setEstado((e) => (e === "visible" ? "saliendo" : e));
     window.addEventListener("keydown", salir);
     const limite = window.setTimeout(salir, DURACION);
     return () => {
       window.removeEventListener("keydown", salir);
       window.clearTimeout(limite);
-      document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [bienvenida, estado]);
 
   useEffect(() => {
     if (estado === "visible") return;
@@ -82,7 +80,7 @@ export default function Intro() {
     <div
       data-intro=""
       className={`${styles.intro} ${estado === "saliendo" ? styles.saliendo : ""}`}
-      onClick={() => setEstado("saliendo")}
+      onClick={() => !bienvenida && setEstado("saliendo")}
     >
       {/* sin JavaScript no se muestra */}
       <noscript>
@@ -97,14 +95,24 @@ export default function Intro() {
         preload="auto"
         onEnded={() => setEstado("saliendo")}
       />
-      {silenciado && (
-        <button type="button" className={styles.sonido} onClick={activarSonido} aria-label="Activar sonido">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
-            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          Activar sonido
-        </button>
+      {bienvenida && (
+        <div className={styles.fondoVentana} onClick={entrar}>
+          <div className={styles.ventana} role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/logo-aural-sin-subtitulo.svg" alt="Aural" className={styles.ventanaLogo} />
+            <p id="bienvenida-titulo" className={styles.ventanaTitulo}>
+              Bienvenido a <b>Aural</b>
+            </p>
+            <p className={styles.ventanaTexto}>Vuelve a escuchar lo que más te importa.</p>
+            <button type="button" className={styles.entrar} onClick={entrar}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+                <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              Entrar
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
